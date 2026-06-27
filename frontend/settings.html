@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NAD System — Settings</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i data-lucide="shield-alert" style="color: var(--accent); width:18px; height:18px;"></i>
+        NAD <span>System</span>
+      </div>
+
+      <a href="dashboard.html" class="sidebar-link">
+        <i data-lucide="layout-dashboard" style="width:16px; height:16px;"></i>
+        Dashboard
+      </a>
+      <a href="anomalies.html" class="sidebar-link">
+        <i data-lucide="zap" style="width:16px; height:16px;"></i>
+        Anomaly Logs
+      </a>
+      <a href="settings.html" class="sidebar-link active">
+        <i data-lucide="settings" style="width:16px; height:16px;"></i>
+        Settings
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">
+            <i data-lucide="user" style="width:14px; height:14px;"></i>
+          </div>
+          <div>
+            <div class="sidebar-username" id="sidebarUser">admin</div>
+            <div class="sidebar-role">Administrator</div>
+          </div>
+        </div>
+        <button class="sidebar-link" onclick="logout()" style="width:100%; border:none; background:none; cursor:pointer; margin-top:0.5rem;">
+          <i data-lucide="log-out" style="width:16px; height:16px;"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Settings</h1>
+          <p>Configure detection thresholds, time windows, and alert recipients</p>
+        </div>
+      </div>
+
+      <!-- TRAFFIC SETTINGS -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-icon" style="color: var(--accent);">
+            <i data-lucide="activity" style="width:18px; height:18px;"></i>
+          </div>
+          <div>
+            <h2>Traffic Detection</h2>
+            <p>Control how network traffic anomalies are detected</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-label">Z-Score Threshold</div>
+              <div class="setting-desc">How many standard deviations above baseline triggers an alert. Lower = more sensitive.</div>
+            </div>
+            <div class="setting-control">
+              <input type="number" id="cfg-traffic.zScoreThreshold" step="0.5" min="1" max="10"/>
+              <button class="btn btn-primary btn-sm" onclick="saveConfig('traffic.zScoreThreshold')">Save</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-label">Window Duration (seconds)</div>
+              <div class="setting-desc">How often traffic is aggregated and analysed. Default is 60 seconds.</div>
+            </div>
+            <div class="setting-control">
+              <input type="number" id="cfg-traffic.windowSec" step="10" min="10" max="600"/>
+              <button class="btn btn-primary btn-sm" onclick="saveConfig('traffic.windowSec')">Save</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-label">Minimum History (snapshots)</div>
+              <div class="setting-desc">Number of snapshots required before anomaly detection activates.</div>
+            </div>
+            <div class="setting-control">
+              <input type="number" id="cfg-traffic.minHistory" step="1" min="5" max="50"/>
+              <button class="btn btn-primary btn-sm" onclick="saveConfig('traffic.minHistory')">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGIN SETTINGS -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-icon" style="color: var(--warning);">
+            <i data-lucide="user-x" style="width:18px; height:18px;"></i>
+          </div>
+          <div>
+            <h2>Login Flood Detection</h2>
+            <p>Configure thresholds for brute-force and login flood alerts</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-label">Max Failed Attempts</div>
+              <div class="setting-desc">Number of failed login attempts within the window that triggers a flood alert.</div>
+            </div>
+            <div class="setting-control">
+              <input type="number" id="cfg-login.maxAttempts" step="1" min="3" max="100"/>
+              <button class="btn btn-primary btn-sm" onclick="saveConfig('login.maxAttempts')">Save</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-label">Login Window (seconds)</div>
+              <div class="setting-desc">Time window for counting login attempts before resetting the counter.</div>
+            </div>
+            <div class="setting-control">
+              <input type="number" id="cfg-login.windowSec" step="10" min="10" max="600"/>
+              <button class="btn btn-primary btn-sm" onclick="saveConfig('login.windowSec')">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAIL SETTINGS -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-icon" style="color: var(--success);">
+            <i data-lucide="mail" style="width:18px; height:18px;"></i>
+          </div>
+          <div>
+            <h2>Alert Recipients</h2>
+            <p>Email addresses that receive anomaly alert notifications</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-item" style="grid-column: 1 / -1;">
+            <div class="setting-info">
+              <div class="setting-label">Recipient Email(s)</div>
+              <div class="setting-desc">Comma-separated list of email addresses to notify when anomalies are detected.</div>
+            </div>
+            <div class="setting-control" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+              <input type="text" id="cfg-email.recipients" placeholder="admin@example.com, security@example.com" style="width: 100%; max-width: 400px;"/>
+              <button class="btn btn-primary btn-sm" onclick="saveEmailConfig()">Save Recipients</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVE FEEDBACK -->
+      <div class="save-feedback" id="saveFeedback"></div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/settings.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

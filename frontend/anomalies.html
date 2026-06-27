@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NAD System — Anomaly Logs</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i data-lucide="shield-alert" style="color: var(--accent); width:18px; height:18px;"></i>
+        NAD <span>System</span>
+      </div>
+
+      <a href="dashboard.html" class="sidebar-link">
+        <i data-lucide="layout-dashboard" style="width:16px; height:16px;"></i>
+        Dashboard
+      </a>
+      <a href="anomalies.html" class="sidebar-link active">
+        <i data-lucide="zap" style="width:16px; height:16px;"></i>
+        Anomaly Logs
+      </a>
+      <a href="settings.html" class="sidebar-link">
+        <i data-lucide="settings" style="width:16px; height:16px;"></i>
+        Settings
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">
+            <i data-lucide="user" style="width:14px; height:14px;"></i>
+          </div>
+          <div>
+            <div class="sidebar-username" id="sidebarUser">admin</div>
+            <div class="sidebar-role">Administrator</div>
+          </div>
+        </div>
+        <button class="sidebar-link" onclick="logout()" style="width:100%; border:none; background:none; cursor:pointer; margin-top:0.5rem;">
+          <i data-lucide="log-out" style="width:16px; height:16px;"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Anomaly Logs</h1>
+          <p>Full history of detected anomalies — filter, review and acknowledge</p>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Severity</label>
+          <select id="filterSeverity" onchange="loadAnomalies()">
+            <option value="">All</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Type</label>
+          <select id="filterType" onchange="loadAnomalies()">
+            <option value="">All</option>
+            <option value="traffic_spike">Traffic Spike</option>
+            <option value="login_flood">Login Flood</option>
+            <option value="unusual_protocol">Unusual Protocol</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Status</label>
+          <select id="filterAck" onchange="loadAnomalies()">
+            <option value="">All</option>
+            <option value="false">Unacknowledged</option>
+            <option value="true">Acknowledged</option>
+          </select>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="resetFilters()">
+          <i data-lucide="rotate-ccw" style="width:14px; height:14px;"></i>
+          Reset
+        </button>
+      </div>
+
+      <!-- SUMMARY CARDS -->
+      <div class="anomaly-summary">
+        <div class="summary-card">
+          <div class="summary-icon" style="color: var(--danger);">
+            <i data-lucide="alert-triangle" style="width:16px; height:16px;"></i>
+          </div>
+          <div>
+            <div class="summary-value" id="summaryTotal">--</div>
+            <div class="summary-label">Total Anomalies</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon" style="color: var(--danger);">
+            <i data-lucide="shield-x" style="width:16px; height:16px;"></i>
+          </div>
+          <div>
+            <div class="summary-value" id="summaryUnacked">--</div>
+            <div class="summary-label">Unacknowledged</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon" style="color: var(--warning);">
+            <i data-lucide="zap" style="width:16px; height:16px;"></i>
+          </div>
+          <div>
+            <div class="summary-value" id="summarySpikes">--</div>
+            <div class="summary-label">Traffic Spikes</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon" style="color: var(--accent);">
+            <i data-lucide="user-x" style="width:16px; height:16px;"></i>
+          </div>
+          <div>
+            <div class="summary-value" id="summaryFloods">--</div>
+            <div class="summary-label">Login Floods</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">All Anomalies</div>
+            <div class="card-subtitle" id="tableSubtitle">Loading...</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="acknowledgeAll()">
+            <i data-lucide="check-check" style="width:14px; height:14px;"></i>
+            Acknowledge All
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Time Detected</th>
+                <th>Type</th>
+                <th>Severity</th>
+                <th>Metric Value</th>
+                <th>Baseline</th>
+                <th>Z-Score</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="anomalyTableBody">
+              <tr>
+                <td colspan="9" class="empty-row">Loading anomalies...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/anomalies.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

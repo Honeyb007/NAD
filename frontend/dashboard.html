@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NAD System — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i data-lucide="shield-alert" style="color: var(--accent); width:18px; height:18px;"></i>
+        NAD <span>System</span>
+      </div>
+
+      <a href="dashboard.html" class="sidebar-link active">
+        <i data-lucide="layout-dashboard" style="width:16px; height:16px;"></i>
+        Dashboard
+      </a>
+      <a href="anomalies.html" class="sidebar-link">
+        <i data-lucide="zap" style="width:16px; height:16px;"></i>
+        Anomaly Logs
+      </a>
+      <a href="settings.html" class="sidebar-link">
+        <i data-lucide="settings" style="width:16px; height:16px;"></i>
+        Settings
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">
+            <i data-lucide="user" style="width:14px; height:14px;"></i>
+          </div>
+          <div>
+            <div class="sidebar-username" id="sidebarUser">admin</div>
+            <div class="sidebar-role">Administrator</div>
+          </div>
+        </div>
+        <button class="sidebar-link" onclick="logout()" style="width:100%; border:none; background:none; cursor:pointer; margin-top:0.5rem;">
+          <i data-lucide="log-out" style="width:16px; height:16px;"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Dashboard</h1>
+          <p>Real-time network monitoring and anomaly detection</p>
+        </div>
+        <div class="page-header-right">
+          <div class="engine-status">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText">Engine Active</span>
+          </div>
+          <div class="last-updated">
+            Last updated: <span id="lastUpdated">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS GRID -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(59,130,246,0.1); color: var(--accent);">
+            <i data-lucide="radio" style="width:18px; height:18px;"></i>
+          </div>
+          <div class="stat-value" id="statPackets">--</div>
+          <div class="stat-label">Packets (Last Window)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(16,185,129,0.1); color: var(--success);">
+            <i data-lucide="database" style="width:18px; height:18px;"></i>
+          </div>
+          <div class="stat-value" id="statBytes">--</div>
+          <div class="stat-label">Bytes Transferred</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(245,158,11,0.1); color: var(--warning);">
+            <i data-lucide="globe" style="width:18px; height:18px;"></i>
+          </div>
+          <div class="stat-value" id="statIps">--</div>
+          <div class="stat-label">Unique Source IPs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(239,68,68,0.1); color: var(--danger);">
+            <i data-lucide="shield-x" style="width:18px; height:18px;"></i>
+          </div>
+          <div class="stat-value" id="statAnomalies">--</div>
+          <div class="stat-label">Anomalies Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(239,68,68,0.1); color: var(--danger);">
+            <i data-lucide="user-x" style="width:18px; height:18px;"></i>
+          </div>
+          <div class="stat-value" id="statFailedLogins">--</div>
+          <div class="stat-label">Failed Logins Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(59,130,246,0.1); color: var(--accent);">
+            <i data-lucide="users" style="width:18px; height:18px;"></i>
+          </div>
+          <div class="stat-value" id="statTotalLogins">--</div>
+          <div class="stat-label">Total Login Attempts</div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Network Traffic</div>
+              <div class="card-subtitle">Packets per window vs baseline</div>
+            </div>
+            <div class="card-badge" id="trafficStatus">Normal</div>
+          </div>
+          <canvas id="trafficChart" height="120"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Login Activity</div>
+              <div class="card-subtitle">Failed vs successful attempts</div>
+            </div>
+          </div>
+          <canvas id="loginChart" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- RECENT ANOMALIES -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Anomalies</div>
+            <div class="card-subtitle">Latest detections — unacknowledged</div>
+          </div>
+          <a href="anomalies.html" class="btn btn-outline btn-sm">
+            <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+            View All
+          </a>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Severity</th>
+                <th>Metric</th>
+                <th>Baseline</th>
+                <th>Z-Score</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="anomalyTableBody">
+              <tr>
+                <td colspan="7" class="empty-row">
+                  <i data-lucide="shield-check" style="width:16px; height:16px;"></i>
+                  No anomalies detected yet
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

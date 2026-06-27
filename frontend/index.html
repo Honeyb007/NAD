@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NAD System/ Network Anomaly Detection</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <i data-lucide="shield-alert" style="color: var(--accent); width:20px; height:20px;"></i>
+      NAD <span>System</span>
+    </div>
+    <div class="navbar-links">
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="login.html" class="nav-btn">Admin Login</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="hero-badge">
+        <i data-lucide="activity" style="width:12px; height:12px; display:inline; vertical-align:middle;"></i>
+        Real-Time Network Intelligence
+      </div>
+
+      <h1 class="hero-title">
+        Detect Network Threats<br/>
+        <span>Before They Strike</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        A lightweight, statistical anomaly detection system that continuously monitors
+        network traffic and login activity for alerting administrators the moment
+        something suspicious occurs.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="login.html" class="btn btn-primary">
+          <i data-lucide="layout-dashboard" style="width:16px; height:16px;"></i>
+          Go to Dashboard
+        </a>
+        <a href="#features" class="btn btn-outline">
+          <i data-lucide="info" style="width:16px; height:16px;"></i>
+          Learn More
+        </a>
+      </div>
+
+      <!-- LIVE TICKER -->
+      <div class="hero-ticker">
+        <div class="ticker-dot"></div>
+        <span>System Active Detection Engine Running</span>
+      </div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <i data-lucide="radio" style="width:18px; height:18px; color: var(--accent);"></i>
+        <div>
+          <div class="hero-stat-value">Real-Time</div>
+          <div class="hero-stat-label">Traffic Monitoring</div>
+        </div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <i data-lucide="bell-ring" style="width:18px; height:18px; color: var(--warning);"></i>
+        <div>
+          <div class="hero-stat-value">Instant</div>
+          <div class="hero-stat-label">Anomaly Alerts</div>
+        </div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <i data-lucide="bar-chart-2" style="width:18px; height:18px; color: var(--success);"></i>
+        <div>
+          <div class="hero-stat-value">Z-Score</div>
+          <div class="hero-stat-label">Statistical Detection</div>
+        </div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <i data-lucide="mail" style="width:18px; height:18px; color: var(--accent);"></i>
+        <div>
+          <div class="hero-stat-value">Multi-Channel</div>
+          <div class="hero-stat-label">Email + Pop-up Alerts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <h2 class="features-title">Everything You Need to Stay Protected</h2>
+    <p class="features-subtitle">Built for small-to-medium networks. No heavy infrastructure required.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="activity" style="width:22px; height:22px; color: var(--accent);"></i>
+        </div>
+        <h3>Live Traffic Monitoring</h3>
+        <p>Continuously captures and aggregates network traffic metrics. packet volume, byte counts, unique IPs, and protocol distribution every 60 seconds.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="trending-up" style="width:22px; height:22px; color: var(--warning);"></i>
+        </div>
+        <h3>Dynamic Baseline Computation</h3>
+        <p>Automatically builds a statistical baseline using rolling averages and standard deviation. No manual tuning required to get started.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="zap" style="width:22px; height:22px; color: var(--danger);"></i>
+        </div>
+        <h3>Z-Score Anomaly Detection</h3>
+        <p>Flags traffic spikes and login floods using configurable z-score thresholds. Sensitive enough to catch threats, smart enough to reduce false positives.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="layout-dashboard" style="width:22px; height:22px; color: var(--success);"></i>
+        </div>
+        <h3>Centralized Dashboard</h3>
+        <p>A real-time web dashboard visualizes normal baselines alongside anomaly highlights with live-updating charts no page refresh needed.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="bell" style="width:22px; height:22px; color: var(--accent);"></i>
+        </div>
+        <h3>Instant Pop-up Alerts</h3>
+        <p>Socket.io powered notifications appear on the dashboard the moment an anomaly is detected with severity level, type, and timestamp.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="mail-check" style="width:22px; height:22px; color: var(--warning);"></i>
+        </div>
+        <h3>Automated Email Alerts</h3>
+        <p>Sends detailed email notifications to designated administrators including anomaly type, severity, deviation score, and metric values.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="hero-badge" style="margin-bottom: 1rem;">
+          <i data-lucide="graduation-cap" style="width:12px; height:12px; display:inline; vertical-align:middle;"></i>
+          Thesis Project Federal University of Lafia
+        </div>
+        <h2>Built for Resource-Constrained Environments</h2>
+        <p>
+          Most enterprise security tools are expensive, complex, and overkill for
+          small networks. This system was designed specifically for educational
+          institutions, small businesses, and local organizations providing
+          professional-grade anomaly detection without the overhead.
+        </p>
+        <p>
+          Built entirely on Node.js with a lightweight statistical engine,
+          it runs on modest hardware and requires no external agents or
+          cloud dependencies beyond MongoDB Atlas.
+        </p>
+      </div>
+
+      <div class="about-stats">
+        <div class="about-stat-card">
+          <div class="about-stat-value">5</div>
+          <div class="about-stat-label">Detection Modules</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-value">60s</div>
+          <div class="about-stat-label">Detection Cycle</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-value">Z-3</div>
+          <div class="about-stat-label">Default Threshold</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-value">2</div>
+          <div class="about-stat-label">Alert Channels</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>NAD System ; Network Anomaly Detection; Federal University of Lafia ; 2026</p>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

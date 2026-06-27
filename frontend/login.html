@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NAD System — Admin Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="login-page">
+
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+      <a href="index.html" class="login-back">
+        <i data-lucide="arrow-left" style="width:16px; height:16px;"></i>
+        Back to Home
+      </a>
+
+      <div class="login-left-content">
+        <div class="navbar-brand" style="margin-bottom: 2rem;">
+          <i data-lucide="shield-alert" style="color: var(--accent); width:24px; height:24px;"></i>
+          NAD <span>System</span>
+        </div>
+
+        <h1>Secure Admin Access</h1>
+        <p>Monitor your network in real time. Detect threats before they cause damage.</p>
+
+        <div class="login-features">
+          <div class="login-feature">
+            <i data-lucide="activity" style="width:16px; height:16px; color: var(--accent);"></i>
+            <span>Real-time traffic monitoring</span>
+          </div>
+          <div class="login-feature">
+            <i data-lucide="zap" style="width:16px; height:16px; color: var(--warning);"></i>
+            <span>Instant anomaly detection</span>
+          </div>
+          <div class="login-feature">
+            <i data-lucide="bell" style="width:16px; height:16px; color: var(--success);"></i>
+            <span>Multi-channel alerting</span>
+          </div>
+          <div class="login-feature">
+            <i data-lucide="bar-chart-2" style="width:16px; height:16px; color: var(--danger);"></i>
+            <span>Statistical baseline analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-left-footer">
+        Federal University of Lafia &mdash; CS Thesis 2026
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">
+      <div class="login-box">
+
+        <div class="login-box-header">
+          <div class="login-avatar">
+            <i data-lucide="lock" style="width:22px; height:22px; color: var(--accent);"></i>
+          </div>
+          <h2>Administrator Login</h2>
+          <p>Enter your credentials to access the dashboard</p>
+        </div>
+
+        <div class="error-msg" id="errorMsg">
+          <i data-lucide="alert-circle" style="width:14px; height:14px; display:inline; vertical-align:middle;"></i>
+          <span id="errorText">Invalid credentials. Please try again.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <i data-lucide="user" style="width:16px; height:16px;"></i>
+            <input type="text" id="username" placeholder="Enter username" autocomplete="off"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <i data-lucide="key-round" style="width:16px; height:16px;"></i>
+            <input type="password" id="password" placeholder="Enter password"/>
+            <button class="toggle-password" onclick="togglePassword()" type="button">
+              <i data-lucide="eye" id="eyeIcon" style="width:16px; height:16px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary login-submit" id="loginBtn" onclick="handleLogin()">
+          <i data-lucide="log-in" style="width:16px; height:16px;"></i>
+          <span>Sign In</span>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const btn = document.getElementById('loginBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const errorText = document.getElementById('errorText');
+
+      if (!username || !password) {
+        errorText.textContent = 'Please enter both username and password.';
+        errorMsg.style.display = 'flex';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader" style="width:16px; height:16px;"></i><span>Signing in...</span>';
+      lucide.createIcons();
+      errorMsg.style.display = 'none';
+
+      try {
+        const res = await fetch('http://localhost:5000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem('nad_token', data.token);
+          localStorage.setItem('nad_user', data.username);
+          window.location.href = 'dashboard.html';
+        } else {
+          errorText.textContent = data.message || 'Invalid credentials.';
+          errorMsg.style.display = 'flex';
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="log-in" style="width:16px; height:16px;"></i><span>Sign In</span>';
+          lucide.createIcons();
+        }
+      } catch (err) {
+        errorText.textContent = 'Cannot connect to server. Make sure backend is running.';
+        errorMsg.style.display = 'flex';
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="log-in" style="width:16px; height:16px;"></i><span>Sign In</span>';
+        lucide.createIcons();
+      }
+    }
+
+    // Allow Enter key to submit
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  </script>
+</body>
+</html>
